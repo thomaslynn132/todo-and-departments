@@ -1,25 +1,11 @@
-import { MotionConfig } from "framer-motion";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Loopboard — a little order, one item at a time",
-  description:
-    "A focused todo board with independent auto-return timers and an interactive department directory dashboard.",
-  generator: "v0.app",
+  title: "Loopboard",
+  description: "A focused todo board with independent auto-return timers.",
   icons: {
-    icon: [
-      {
-        url: "/todolist.ico",
-        sizes: "any",
-        type: "image/x-icon",
-      },
-      {
-        url: "/departments.ico",
-        sizes: "any",
-        type: "image/x-icon",
-      },
-    ],
+    icon: "/todolist.ico",
     apple: "/apple-icon.png",
   },
 };
@@ -38,9 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
-      </body>
+      <body className="antialiased" suppressHydrationWarning>{children}</body>
     </html>
   );
 }

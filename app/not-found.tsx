@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Home, RotateCcw, Search } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Page not found — Loopboard",
+  icons: {
+    icon: "/todolist.ico",
+  },
+};
 
 export default function NotFound() {
   return (
@@ -14,7 +22,7 @@ export default function NotFound() {
               className="brand-icon"
             />
           </span>
-          <span>Loop Board</span>
+          <span>loopboard</span>
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
           <Link className="nav-link active" href="/">
@@ -28,22 +36,19 @@ export default function NotFound() {
 
       <section className="not-found-section" aria-labelledby="not-found-title">
         <div className="not-found-content">
-          <div className="not-found-code" aria-hidden="true">
-            404
-          </div>
+          <div className="not-found-code" aria-hidden="true">404</div>
           <h1 id="not-found-title">Page not found</h1>
           <p className="not-found-message">
-            The page you&apos;re looking for doesn&apos;t exist or has been
-            moved.
+            The page you&apos;re looking for doesn&apos;t exist or has been moved.
           </p>
           <div className="not-found-actions">
             <Link href="/" className="not-found-button primary">
               <Home aria-hidden="true" />
-              <span>Back to Board</span>
+              <span>Back to board</span>
             </Link>
-            <Link href="/departments" className="flex hover:shadow-2xl items-center justify-center p-3 border border-cyan-500 rounded-lg text-gray-700 hover:text-black hover:duration-500 hover:bg-accent">
+            <Link href="/departments" className="not-found-button secondary">
               <Search aria-hidden="true" />
-              <span className="w-40">Browse Departments</span>
+              <span>Browse departments</span>
             </Link>
           </div>
           <div className="not-found-illustration" aria-hidden="true">
@@ -53,7 +58,7 @@ export default function NotFound() {
             <div className="floating-item delay-1">
               <RotateCcw />
             </div>
-            <div className="floating-item translate-y-10 delay-2">
+            <div className="floating-item delay-2">
               <RotateCcw />
             </div>
           </div>
@@ -62,8 +67,7 @@ export default function NotFound() {
 
       <footer className="page-footer">
         <span>
-          <span className="footer-dot" /> Loopboard — a little order, one item
-          at a time.
+          <span className="footer-dot" /> Loopboard — a little order, one item at a time.
         </span>
       </footer>
     </main>
